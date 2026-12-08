@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moden — Sign in</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#805600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB63C',
+        'light-on-secondary-container': '#6E4900',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFBA46',
+        'dark-on-secondary': '#442C00',
+        'dark-secondary-container': '#C68700',
+        'dark-on-secondary-container': '#3E2800',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between px-lg py-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Navigation -->
+    <header class="flex items-center justify-between">
+      <!-- COMPONENT: button-icon -->
+      <a href="../startup-welcome/StartupWelcome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to welcome screen" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-on-surface shadow-[0_2px_10px_-2px_rgba(26,27,35,0.08)] transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Moden Account</span>
+    </header>
+
+    <!-- Main Auth Form -->
+    <main class="flex flex-col gap-2xl my-auto py-xl">
+      <section class="flex flex-col gap-sm">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface">Sign in to Moden</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Enter your workspace credentials to access your dashboard.</p>
+      </section>
+
+      <!-- API Error Alert (Hidden by default; shown on API error) -->
+      <!-- COMPONENT: alert-error -->
+      <div id="api-error-banner" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="hidden items-start gap-md p-lg rounded bg-light-error-container text-light-on-error-container">
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+        <span id="api-error-text" data-design-text-token="body-md" class="font-body text-body-md flex-1">Incorrect email or password. Check your credentials and try again.</span>
+      </div>
+
+      <!-- Secure Storage Success Alert (Hidden by default; shown briefly on JWT storage) -->
+      <!-- COMPONENT: alert-info -->
+      <div id="jwt-success-banner" role="status" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="hidden items-start gap-md p-lg rounded bg-success-container text-on-success-container">
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md flex-1">Authenticated. JWT token stored in secure storage.</span>
+      </div>
+
+      <form id="login-form" novalidate class="flex flex-col gap-lg">
+        <!-- Email Field -->
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-lg pointer-events-none">mail</span>
+            <input id="email-input" name="email" type="email" value="maya@moden.app" placeholder="you@moden.app" inputmode="email" autocomplete="email" aria-describedby="email-error" class="w-full min-h-12 pl-3xl pr-lg py-md rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+          </div>
+          <span id="email-error" role="alert" data-design-text-token="label-md" class="hidden items-center gap-xs font-label text-label-md text-light-error">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+            <span id="email-error-text">Enter a valid email address</span>
+          </span>
+        </label>
+
+        <!-- Password Field -->
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs w-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</span>
+            <a href="#forgot" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Forgot password?</a>
+          </div>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-lg pointer-events-none">lock</span>
+            <input id="password-input" name="password" type="password" value="moden2026" placeholder="Enter your password" autocomplete="current-password" aria-describedby="password-error" class="w-full min-h-12 pl-3xl pr-3xl py-md rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+            <button id="toggle-password-btn" type="button" aria-label="Show password" class="absolute right-md inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <span id="password-error" role="alert" data-design-text-token="label-md" class="hidden items-center gap-xs font-label text-label-md text-light-error">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+            <span id="password-error-text">Password must be at least 8 characters</span>
+          </span>
+        </label>
+
+        <!-- Primary Submit Button -->
+        <!-- COMPONENT: button-primary -->
+        <button id="submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-sm min-h-[52px] px-xl py-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:opacity-90 mt-sm">
+          <span id="submit-label" data-design-text-token="label-lg">Sign in to Moden</span>
+        </button>
+      </form>
+
+      <!-- Subtle Interactive Test Controls for Prototype -->
+      <div class="flex items-center justify-between gap-sm pt-sm border-t border-light-outline-variant/60">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Test states:</span>
+        <div class="flex items-center gap-sm">
+          <button id="demo-error-btn" type="button" class="px-md py-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-high transition-colors">
+            <span data-design-text-token="label-md">API error</span>
+          </button>
+          <button id="demo-invalid-btn" type="button" class="px-md py-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-high transition-colors">
+            <span data-design-text-token="label-md">Validation</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Security Notice -->
+    <footer class="flex items-center justify-center gap-xs py-xs">
+      <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">shield_lock</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">JWT token is stored in device secure storage</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('login-form');
+      var emailInput = document.getElementById('email-input');
+      var passwordInput = document.getElementById('password-input');
+      var emailError = document.getElementById('email-error');
+      var emailErrorText = document.getElementById('email-error-text');
+      var passwordError = document.getElementById('password-error');
+      var passwordErrorText = document.getElementById('password-error-text');
+      var apiErrorBanner = document.getElementById('api-error-banner');
+      var apiErrorText = document.getElementById('api-error-text');
+      var jwtSuccessBanner = document.getElementById('jwt-success-banner');
+      var submitBtn = document.getElementById('submit-btn');
+      var submitLabel = document.getElementById('submit-label');
+      var togglePasswordBtn = document.getElementById('toggle-password-btn');
+      var togglePasswordIcon = document.getElementById('toggle-password-icon');
+      var demoErrorBtn = document.getElementById('demo-error-btn');
+      var demoInvalidBtn = document.getElementById('demo-invalid-btn');
+
+      togglePasswordBtn.addEventListener('click', function () {
+        var isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        togglePasswordIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+        togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      });
+
+      function clearErrors() {
+        emailInput.removeAttribute('aria-invalid');
+        emailInput.classList.remove('border-2', 'border-light-error');
+        emailInput.classList.add('border', 'border-light-outline-variant');
+        emailError.classList.add('hidden');
+        emailError.classList.remove('inline-flex');
+
+        passwordInput.removeAttribute('aria-invalid');
+        passwordInput.classList.remove('border-2', 'border-light-error');
+        passwordInput.classList.add('border', 'border-light-outline-variant');
+        passwordError.classList.add('hidden');
+        passwordError.classList.remove('inline-flex');
+
+        apiErrorBanner.classList.add('hidden');
+        apiErrorBanner.classList.remove('flex');
+      }
+
+      function showFieldError(inputEl, errContainer, errTextEl, msg) {
+        inputEl.setAttribute('aria-invalid', 'true');
+        inputEl.classList.remove('border', 'border-light-outline-variant');
+        inputEl.classList.add('border-2', 'border-light-error');
+        errTextEl.textContent = msg;
+        errContainer.classList.remove('hidden');
+        errContainer.classList.add('inline-flex');
+      }
+
+      function validateInputs() {
+        clearErrors();
+        var valid = true;
+        var emailVal = emailInput.value.trim();
+        var passVal = passwordInput.value;
+
+        if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          showFieldError(emailInput, emailError, emailErrorText, 'Enter a valid email address');
+          valid = false;
+        }
+        if (!passVal || passVal.length < 8) {
+          showFieldError(passwordInput, passwordError, passwordErrorText, 'Password must be at least 8 characters');
+          valid = false;
+        }
+        return valid;
+      }
+
+      function performLogin(email, password) {
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Signing in...';
+
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Sign in to Moden';
+
+          if (email === 'error@moden.app' || password === 'wrongpass') {
+            apiErrorText.textContent = 'Incorrect email or password. Check your credentials and try again.';
+            apiErrorBanner.classList.remove('hidden');
+            apiErrorBanner.classList.add('flex');
+            return;
+          }
+
+          var mockJwt = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMDFtYXlhIiwicm9sZSI6Im93bmVyIn0.moden_secure';
+          try {
+            sessionStorage.setItem('moden_jwt_token', mockJwt);
+          } catch (e) {}
+
+          jwtSuccessBanner.classList.remove('hidden');
+          jwtSuccessBanner.classList.add('flex');
+
+          setTimeout(function () {
+            window.location.href = '../dashboard/Dashboard.html';
+          }, 600);
+        }, 450);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (validateInputs()) {
+          performLogin(emailInput.value.trim(), passwordInput.value);
+        }
+      });
+
+      demoErrorBtn.addEventListener('click', function () {
+        emailInput.value = 'error@moden.app';
+        passwordInput.value = 'wrongpass';
+        if (validateInputs()) {
+          performLogin(emailInput.value.trim(), passwordInput.value);
+        }
+      });
+
+      demoInvalidBtn.addEventListener('click', function () {
+        emailInput.value = 'maya@moden';
+        passwordInput.value = '1234';
+        validateInputs();
+      });
+    })();
+  </script>
+
+
+</body></html>

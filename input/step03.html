@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moden — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#805600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB63C',
+        'light-on-secondary-container': '#6E4900',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFBA46',
+        'dark-on-secondary': '#442C00',
+        'dark-secondary-container': '#C68700',
+        'dark-on-secondary-container': '#3E2800',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Header -->
+    <header class="flex items-center justify-between px-lg pt-2xl pb-lg">
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tuesday, Dec 8</span>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Good morning, Maya</h1>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">JWT</span>
+        </span>
+        <a href="../login/Login.html" aria-label="Account and sign out" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md">
+          <span data-design-text-token="title-md">ML</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex flex-col gap-lg px-lg">
+      <!-- Hero Metric Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-primary text-light-on-primary rounded-lg p-xl shadow-[0_8px_24px_-4px_rgba(0,55,176,0.25)] flex flex-col gap-lg">
+        <header class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container">Weekly billable target</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary">88%</span>
+        </header>
+
+        <div class="flex items-baseline justify-between gap-md">
+          <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-primary tabular-nums">32.5 hrs</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container tabular-nums">of 37.0 hrs</p>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-light-primary-container overflow-hidden">
+          <div class="h-full w-[88%] rounded-full bg-light-on-primary"></div>
+        </div>
+
+        <div class="flex items-center justify-between pt-xs">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">Next block: 10:30 AM</span>
+          <button id="focus-timer-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-light-on-primary text-light-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90">
+            <span id="focus-timer-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span id="focus-timer-label" data-design-text-token="label-lg">Start focus</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 2-Column Compact KPI Row -->
+      <section class="grid grid-cols-2 gap-md items-stretch">
+        <article data-component-id="card-kpi-projects" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-lg shadow-[0_4px_20px_-2px_rgba(26,27,35,0.06)] flex flex-col justify-between gap-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Active projects</span>
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">4</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-success">On track</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-kpi-approvals" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-lg shadow-[0_4px_20px_-2px_rgba(26,27,35,0.06)] flex flex-col justify-between gap-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pending sign-off</span>
+          <div class="flex items-baseline justify-between">
+            <span id="pending-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">2</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Due today</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Prioritized Action List -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Priority queue</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">3 items</span>
+        </div>
+
+        <!-- Action Card: Pending Invoice -->
+        <!-- COMPONENT: card-action -->
+        <article id="invoice-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-lg p-xl shadow-[0_4px_20px_-2px_rgba(26,27,35,0.06)] flex flex-col gap-md">
+          <header class="flex items-start justify-between gap-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Q4 Brand Retainer</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">Invoice #1042 · $2,400 · Due today</p>
+            </div>
+            <span id="invoice-badge" data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">Pending</span>
+          </header>
+          <footer class="flex items-center gap-sm pt-xs">
+            <button id="approve-invoice-btn" type="button" class="inline-flex items-center justify-center min-h-11 px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+              <span id="approve-invoice-label" data-design-text-token="label-lg">Approve invoice</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center min-h-11 px-lg py-sm rounded bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+              <span data-design-text-token="label-lg">Review PDF</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Interactive Project Rows -->
+        <!-- COMPONENT: card-interactive -->
+        <a href="#kestrel" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-lg p-lg shadow-[0_4px_20px_-2px_rgba(26,27,35,0.06)] flex items-center justify-between gap-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">layers</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kestrel Design System</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Updated 2h ago · 3 tasks left</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <!-- COMPONENT: card-interactive -->
+        <a href="#northstar" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-lg p-lg shadow-[0_4px_20px_-2px_rgba(26,27,35,0.06)] flex items-center justify-between gap-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Northstar Mobile Audit</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">Client sync today · 2:00 PM</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile App Navigation -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-lg py-sm z-20">
+      <ul class="grid grid-cols-4 gap-xs">
+        <li>
+          <a href="#today" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-light-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">today</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Today</span>
+          </a>
+        </li>
+        <li>
+          <a href="#projects" class="flex flex-col items-center justify-center gap-xs py-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">folder</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Projects</span>
+          </a>
+        </li>
+        <li>
+          <a href="#approvals" class="flex flex-col items-center justify-center gap-xs py-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">task_alt</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Approvals</span>
+          </a>
+        </li>
+        <li>
+          <a href="#settings" class="flex flex-col items-center justify-center gap-xs py-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var approveBtn = document.getElementById('approve-invoice-btn');
+      var approveLabel = document.getElementById('approve-invoice-label');
+      var invoiceBadge = document.getElementById('invoice-badge');
+      var pendingCount = document.getElementById('pending-count');
+      var focusBtn = document.getElementById('focus-timer-btn');
+      var focusIcon = document.getElementById('focus-timer-icon');
+      var focusLabel = document.getElementById('focus-timer-label');
+
+      var approved = false;
+      approveBtn.addEventListener('click', function () {
+        if (approved) return;
+        approved = true;
+        approveLabel.textContent = 'Approved';
+        approveBtn.disabled = true;
+        approveBtn.classList.remove('bg-light-primary', 'text-light-on-primary', 'hover:bg-light-primary-container');
+        approveBtn.classList.add('bg-success-container', 'text-on-success-container');
+        invoiceBadge.textContent = 'Approved';
+        invoiceBadge.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
+        invoiceBadge.classList.add('bg-success-container', 'text-on-success-container');
+        pendingCount.textContent = '1';
+      });
+
+      var focusing = false;
+      focusBtn.addEventListener('click', function () {
+        focusing = !focusing;
+        focusIcon.textContent = focusing ? 'pause' : 'play_arrow';
+        focusLabel.textContent = focusing ? 'Pause 44:59' : 'Start focus';
+      });
+    })();
+  </script>
+
+
+</body></html>
