@@ -40,6 +40,11 @@ develop code in folder @file:demo_app
 }
 ```
 
+or install from cli
+```
+$npx skills add mobile-next/mobilewright-skill
+```
+
 Run test with MobileWright MCP
 ```
 Run test on ios simulator with MobileWright MCP follow steps in file @input/testcase.md
